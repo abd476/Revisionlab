@@ -1,0 +1,18 @@
+{
+  "train.jsonl": {
+    "url": "https://huggingface.co/datasets/alexreversegpt/ai-writing-tells/resolve/9a142d3c32326a4c6988e64a852c9fb59f3ecbbd/train.jsonl",
+    "sha256": "dd11016ed1c98693590d43b33a6bf8427cca578cb75367496fdec331b60da1ad"
+  },
+  "document.parquet": {
+    "url": "https://huggingface.co/datasets/UKPLab/AITDNA/resolve/21d77f7d44833507750c0da309295c4147c1bda5/document/test-00000-of-00001.parquet",
+    "sha256": "ff98ea823d2760b4f46f3ad189414a51cfc763591eccd3eb29be088a60d9d300"
+  },
+  "simple": {
+    "url": "https://raw.githubusercontent.com/KimChengSHEANG/TS_T5/d5a3ea827822fc37ff3fefc0d36853e545e282ee/resources/datasets/wikilarge/wikilarge.train.simple",
+    "sha256": "f5724ce52bc5b0e9c732075d00b8a69bb043ce92c9de0202a3696af4244d2937"
+  },
+  "complex": {
+    "url": "https://raw.githubusercontent.com/KimChengSHEANG/TS_T5/d5a3ea827822fc37ff3fefc0d36853e545e282ee/resources/datasets/wikilarge/wikilarge.train.complex",
+    "sha256": "f5d40b69a6c1648414418122a2fefc765e397052b25d770fc3d77449909941f1"
+  }
+}

@@ -1,0 +1,8 @@
+.venv/
+.env*
+.codex/
+data/
+models/
+__pycache__/
+*.pyc
+*.bundle

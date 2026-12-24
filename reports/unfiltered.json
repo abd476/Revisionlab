@@ -1,0 +1,20 @@
+{
+  "style": {
+    "pairs": 100,
+    "category_grouped_auc": 0.9408,
+    "external_auc": 0.7499684263702956,
+    "bot": 214,
+    "user": 148,
+    "flagged_user": 101,
+    "flagged_bot": 183
+  },
+  "editor": {
+    "train_pool": 213512,
+    "test": 23742,
+    "rules": 212,
+    "changed": 20529,
+    "closer": 3549,
+    "farther": 10009,
+    "tied": 6971
+  }
+}
