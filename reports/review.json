@@ -1,0 +1,15 @@
+{
+  "Beemo": {
+    "hold": 298,
+    "train": 7,
+    "exclude": 11,
+    "dev": 2
+  },
+  "CoAuthor": {
+    "hold": 413,
+    "train": 9,
+    "exclude": 21,
+    "dev": 2
+  },
+  "pilot_sha256": "bc7c601e181ffbf448dd6433923f44e3eaa8327b0a1c4140bfd95e0af6e1411f"
+}

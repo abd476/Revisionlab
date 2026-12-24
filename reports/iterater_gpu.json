@@ -1,0 +1,44 @@
+{
+  "base": "google/flan-t5-small",
+  "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "data": "e22e0371dac444239b944f9293f5b491d62b73f0",
+  "seed": 42,
+  "batch": 16,
+  "lr": 0.0003,
+  "train": 1241,
+  "dev": 168,
+  "gpu": "Tesla T4",
+  "baseline": 0.4787603751264143,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train": 0.5761502233555752,
+      "dev": 0.39208875829628437
+    },
+    {
+      "epoch": 2,
+      "train": 0.506955848904666,
+      "dev": 0.3772917536288864
+    },
+    {
+      "epoch": 3,
+      "train": 0.4879926758288163,
+      "dev": 0.36723197501482163
+    }
+  ],
+  "prefix": "Edit for clarity. Keep facts, citations, numbers and uncertainty unchanged. ",
+  "torch": "2.14.1+cu130",
+  "peft": "0.22.0",
+  "transformers": "5.24.1",
+  "best_epoch": 3,
+  "reloaded_dev_loss": 0.36723197501482163,
+  "greedy_development_checks": {
+    "unchanged": 119,
+    "review": 45,
+    "number": 3,
+    "reference": 1
+  },
+  "test_scored": false,
+  "git_commit": "c8bb74314f3ff26bd0fa2a59495b899c68fb7ee7",
+  "scope": "Public IteraTeR human sentence editing pilot. No AI-draft pairs used in training."
+}
