@@ -16,3 +16,5 @@ checkpoints/
 *.jsonl
 *.zip
 .ipynb_checkpoints/
+upload/
+output/

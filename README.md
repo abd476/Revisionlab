@@ -33,3 +33,6 @@ The phrase model deduplicates source strings case-insensitively, hashes them int
 The second run reuses the development sample after inspecting the first result. It needs independent validation. For the original run use the rules from fit directly without filtering by reviewed.json.
 
 The style experiment uses character TF-IDF and logistic regression with five folds grouped by edit category. AUROC fell from 0.941 on the curated pairs to 0.750 on AITDNA. At the default 0.5 threshold, 183/214 Bot and 101/148 User documents were flagged. On the explicitly human-only subset 62/95 were flagged. Only 6/95 received an editing suggestion. The score is uncalibrated and unsuitable for authorship judgments. Do not launch.
+## Human revision experiments
+
+See [collection and filtering](docs/iterater.md). With the workflow installed, main pushes run the full CPU pipeline. In Actions, choose RevisionLab CPU and Run workflow with the revisions option for the short experiment. Pull requests only run tests. No secrets, private pairs or GPU are required. Only aggregate metrics are uploaded. Private GPU fine-tuning remains separate from GitHub Actions.

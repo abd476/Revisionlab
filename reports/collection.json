@@ -1,0 +1,64 @@
+{
+  "revision": "e22e0371dac444239b944f9293f5b491d62b73f0",
+  "splits": {
+    "test": {
+      "raw": 364,
+      "kept": 156,
+      "overlap_ids": 0,
+      "excluded": {
+        "duplicate_or_unchanged": 101,
+        "intent": 75,
+        "qualification": 7,
+        "length": 19,
+        "number": 5,
+        "reference": 1
+      },
+      "intent": {
+        "clarity": 104,
+        "fluency": 45,
+        "style": 7
+      }
+    },
+    "dev": {
+      "raw": 400,
+      "kept": 168,
+      "overlap_ids": 0,
+      "excluded": {
+        "intent": 110,
+        "duplicate_or_unchanged": 84,
+        "qualification": 8,
+        "number": 8,
+        "length": 7,
+        "overlapping_text": 5,
+        "reference": 9,
+        "contact_or_url": 1
+      },
+      "intent": {
+        "clarity": 96,
+        "fluency": 64,
+        "style": 8
+      }
+    },
+    "train": {
+      "raw": 3254,
+      "kept": 1241,
+      "overlap_ids": 29,
+      "excluded": {
+        "intent": 1057,
+        "overlapping_document": 196,
+        "length": 62,
+        "duplicate_or_unchanged": 489,
+        "number": 62,
+        "qualification": 56,
+        "reference": 43,
+        "overlapping_text": 40,
+        "contact_or_url": 8
+      },
+      "intent": {
+        "fluency": 438,
+        "clarity": 744,
+        "style": 59
+      }
+    }
+  }
+}

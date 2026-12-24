@@ -12,6 +12,7 @@
     "reviewed.json": "d02b78db8fc40405903c3ec5881158e4f3bf0be6d742aaa6fe97275dfc5a78f7",
     "models/editor.json": "4347a34274c5161fd4b00a675f43ea452af2e480deff410c5b9a92be5bbd6643",
     "models/style.json": "daef8e38a1496e9802b8a343bb70af656105023b79b7dfce65bf1d9f2aad9b12",
-    "models/context.json": "aa5abb3454af08d2b5b481e666ba6c8fa6f78ea2f22244889c1292c0150ffb7a"
+    "models/context.json": "aa5abb3454af08d2b5b481e666ba6c8fa6f78ea2f22244889c1292c0150ffb7a",
+    "models/preference.json": "6e71fc0e02d6aff3951726fbe979ec18450463bfbda3ff9bf36e1c18250b8508"
   }
 }

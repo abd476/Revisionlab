@@ -12,7 +12,7 @@ Use Python 3.12 at the repository root. Codespaces installs the CPU dependencies
     python -m unittest discover -s tests -v
     python -m src.pipeline
 
-The pipeline verifies six input files, fits the reviewed editor and style classifier, checks human controls, then fits a contextual edit selector. Read reports/metrics.json, controls.json, context.json and run.json. Save each experiment under a unique run ID before rerunning. Check source revisions and hashes if a download fails. Never accept changed bytes automatically.
+The pipeline verifies nine input files, fits the reviewed editor and style classifier, checks human controls, then fits a contextual edit selector and an IteraTeR preference baseline. Read reports/metrics.json, controls.json, context.json, collection.json, preference.json and run.json. Save each experiment under a unique run ID before rerunning. Check source revisions and hashes if a download fails. Never accept changed bytes automatically.
 
 ### Interpret the baseline
 

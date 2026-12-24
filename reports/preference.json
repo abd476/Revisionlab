@@ -1,0 +1,16 @@
+{
+  "train": 1241,
+  "dev": 168,
+  "learned": {
+    "preferred": 109,
+    "tied": 1,
+    "rejected": 58,
+    "tie_adjusted": 0.6517857142857143
+  },
+  "shorter": {
+    "preferred": 81,
+    "tied": 22,
+    "rejected": 65,
+    "tie_adjusted": 0.5476190476190477
+  }
+}
