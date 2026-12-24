@@ -1,0 +1,16 @@
+{
+  "training_proposals": 4374,
+  "development": {
+    "total": 23742,
+    "changed": 289,
+    "tied": 130,
+    "closer": 110,
+    "farther": 49
+  },
+  "external": {
+    "total": 359,
+    "changed": 6,
+    "tied": 4,
+    "farther": 2
+  }
+}

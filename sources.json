@@ -14,5 +14,13 @@
   "complex": {
     "url": "https://raw.githubusercontent.com/KimChengSHEANG/TS_T5/d5a3ea827822fc37ff3fefc0d36853e545e282ee/resources/datasets/wikilarge/wikilarge.train.complex",
     "sha256": "f5d40b69a6c1648414418122a2fefc765e397052b25d770fc3d77449909941f1"
+  },
+  "test.complex": {
+    "url": "https://raw.githubusercontent.com/KimChengSHEANG/TS_T5/d5a3ea827822fc37ff3fefc0d36853e545e282ee/resources/datasets/wikilarge/wikilarge.test.complex",
+    "sha256": "7a4a88db568d827ae51e9c82b3b42566bd4abeeb42ef74538cbf09d7eb8ada15"
+  },
+  "test.simple": {
+    "url": "https://raw.githubusercontent.com/KimChengSHEANG/TS_T5/d5a3ea827822fc37ff3fefc0d36853e545e282ee/resources/datasets/wikilarge/wikilarge.test.simple",
+    "sha256": "8521177e45dc95c88de1f68fc40ca88f4f7c71f5e1bb422084725192b36d2c3d"
   }
 }

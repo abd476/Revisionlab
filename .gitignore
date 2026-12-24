@@ -6,3 +6,13 @@ models/
 __pycache__/
 *.pyc
 *.bundle
+runs/
+checkpoints/
+*.safetensors
+*.pt
+*.pem
+*.key
+*.parquet
+*.jsonl
+*.zip
+.ipynb_checkpoints/

@@ -15,7 +15,7 @@
 | [Zhang and Lapata, WikiLarge via TS_T5](https://github.com/KimChengSHEANG/TS_T5) | 296,402 training pairs for phrase mining. | Simplified Wikipedia differs from human revisions to AI drafts. Alignment noise, damaged encoding and loss of specifics occur. Verify upstream reuse and attribution before distribution. |
 | [Lee et al., CoAuthor](https://coauthor.stanford.edu/) | Candidate only. 1,445 sessions with edit histories. | Replay accepted suggestions and subsequent user edits. Verify alignment and permission first. |
 
-The manifest pins source revisions and file hashes. No raw corpus is included in the distribution. The models are experimental. No commercial rights assessment has been completed.
+The manifest includes two additional 359-line WikiLarge test files. It pins source revisions and file hashes. No raw corpus is included in the distribution. The models are experimental. No commercial rights assessment has been completed.
 
 ## First-party collection pilot
 

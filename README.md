@@ -1,28 +1,25 @@
-# Revision Lab
+# RevisionLab
 
-CPU research prototype • English • 24 December 2026
+English revision experiments for human review. Start with [AGENTS.md](AGENTS.md) and [research notes](docs/research.md). The site, API and client are out of scope during model development.
 
-Read [the research notebook](docs/research.md) for ZeroGPT methodology, source links, licensing issues and the first-party pilot. This is a limited phrase editor and a separate statistical style classifier. Neither is a generative LLM or a replica of ZeroGPT. No external detector calls or site deployment.
+## Cloud and local execution
 
-## Run on Windows PowerShell with Python 3.12
+GitHub Codespaces reads .devcontainer/devcontainer.json. The CPU workflow in .github/workflows/train.yml tests pull requests and retrains on main pushes or manual dispatch. It exports aggregate reports only. It does not provision a GPU. Keep private data off hosted public runners.
 
-From the extracted folder, run
+Run these commands from the project root in a Python 3.12 virtual environment.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe -m src.editor "We received approximately 200 replies."
-.\.venv\Scripts\python.exe -m src.score "We received approximately 200 replies."
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m src.pipeline
+python -m src.context "We received approximately 200 replies."
 ```
 
-The private archive includes fitted JSON files. For a fresh Git checkout, fetch and train before running inference. On Linux use python3.12 and .venv/bin/python. Run from the project root.
+To reproduce just the phrase and style models, run python -m src.fetch then python -m src.train. For optional private neural training, see AGENTS.md. A separate CUDA PyTorch installation and approved private pairs are required.
 
-```powershell
-.\.venv\Scripts\python.exe -m src.fetch
-.\.venv\Scripts\python.exe -m src.train
-.\.venv\Scripts\python.exe -m src.controls
-```
+## Context model
+
+A ridge regressor learned from 4,374 substitution proposals. It ranks approved edits by estimated change in reference overlap. On the reused 23,742-sentence development split, it changed 289 sentences (110 closer, 49 farther, 130 tied). In the separate WikiLarge test split, six of 359 changed (zero closer, two farther, four tied). This sample does not support release. No ZeroGPT testing was performed.
 
 ## Findings
 
@@ -36,10 +33,3 @@ The phrase model deduplicates source strings case-insensitively, hashes them int
 The second run reuses the development sample after inspecting the first result. It needs independent validation. For the original run use the rules from fit directly without filtering by reviewed.json.
 
 The style experiment uses character TF-IDF and logistic regression with five folds grouped by edit category. AUROC fell from 0.941 on the curated pairs to 0.750 on AITDNA. At the default 0.5 threshold, 183/214 Bot and 101/148 User documents were flagged. On the explicitly human-only subset 62/95 were flagged. Only 6/95 received an editing suggestion. The score is uncalibrated and unsuitable for authorship judgments. Do not launch.
-
-## Files
-
-- sources.json pins all four input files with SHA-256 hashes.
-- reports/ stores observed measurements. Models and data stay outside Git.
-- docs/collection.csv is an empty template. Keep participant data private.
-- The private ZIP contains history.bundle. Run git clone history.bundle revision-lab to restore the local commit history. Copy models into the clone or retrain.

@@ -1,0 +1,17 @@
+{
+  "commit": "workspace",
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "pyarrow": "20.0.0"
+  },
+  "hashes": {
+    "sources.json": "5cdfdc6de3a88ba6fee7a898439dd183ac3c552630417df81f90409a5454b9ef",
+    "reviewed.json": "d02b78db8fc40405903c3ec5881158e4f3bf0be6d742aaa6fe97275dfc5a78f7",
+    "models/editor.json": "4347a34274c5161fd4b00a675f43ea452af2e480deff410c5b9a92be5bbd6643",
+    "models/style.json": "daef8e38a1496e9802b8a343bb70af656105023b79b7dfce65bf1d9f2aad9b12",
+    "models/context.json": "aa5abb3454af08d2b5b481e666ba6c8fa6f78ea2f22244889c1292c0150ffb7a"
+  }
+}
