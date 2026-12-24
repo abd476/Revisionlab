@@ -2,13 +2,6 @@ from pathlib import Path
 from hashlib import sha256
 from difflib import SequenceMatcher
 import json
-import numpy as np
-import pyarrow.parquet as pq
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import GroupKFold
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.metrics import roc_auc_score
 from src.editor import fit,suggest
 
 raw=Path('data/raw')
@@ -18,6 +11,8 @@ def split(s):
     return int(sha256(s.casefold().encode()).hexdigest(),16)%10
 
 def train():
+    import numpy as np
+
     seen=set()
     train,test=[],[]
     with (raw/'complex').open(encoding='utf8') as a,(raw/'simple').open(encoding='utf8') as b:
@@ -42,6 +37,14 @@ def train():
                 closer=changes.count(1),farther=changes.count(-1),tied=changes.count(0))
 
 def audit():
+    import numpy as np
+    import pyarrow.parquet as pq
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.model_selection import GroupKFold
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.metrics import roc_auc_score
+
     pairs=[json.loads(line) for line in (raw/'train.jsonl').read_text(encoding='utf-8').splitlines()]
     docs=pq.read_table(raw/'document.parquet').to_pylist()
     def model():

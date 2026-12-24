@@ -6,8 +6,6 @@ from pathlib import Path
 import re
 import sys
 
-from sklearn.feature_extraction import DictVectorizer
-from sklearn.linear_model import Ridge
 from src.train import split
 
 RAW = Path("data/raw")
@@ -51,6 +49,9 @@ def corpus(prefix=""):
 
 
 def train(rules):
+    from sklearn.feature_extraction import DictVectorizer
+    from sklearn.linear_model import Ridge
+
     seen, dev, features, labels = set(), [], [], []
     pattern = re.compile("|".join(map(re.escape,rules)))
     for source,target in corpus():

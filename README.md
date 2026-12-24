@@ -8,11 +8,11 @@ RevisionLab studies how to improve English prose while preserving facts, citatio
 
 In Colab, run **Setup** and **Public experiment**. A CPU is sufficient. The notebook clones main into a fresh directory, prints the commit, runs the tests and trains a preference model on IteraTeR.
 
-For local use, clone the repository and activate a Python 3.12 virtual environment. Run these commands from the repository root.
+For local use, clone the repository and activate a Python 3.12 virtual environment. The unit tests can run before installing the training dependencies. Run these commands from the repository root.
 
 ~~~sh
-python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python -m pip install -r requirements.txt
 python -m src.collect
 python -m src.preference
 python -m src.summary
