@@ -1,0 +1,37 @@
+{
+  "source": "https://huggingface.co/datasets/nvidia/HelpSteer3/resolve/f6d145777bcbde96137596340fab89793acd1031/edit/",
+  "hashes": {
+    "validation": "80ac8fa3d204e71778aa7a09e1f8050d247b758d85f8a6d27014757aaef8c74c",
+    "train": "c0d4208ddedd1bb66845fd29ff8be2549e8dde7dda720af944bd9308df688df2"
+  },
+  "splits": {
+    "validation": {
+      "raw": 721,
+      "counts": {
+        "domain_or_language": 479,
+        "pending": 13,
+        "reference": 24,
+        "length": 183,
+        "qualification": 5,
+        "contacts_or_code": 1,
+        "low_overlap": 4,
+        "number": 6,
+        "duplicate_or_unchanged": 6
+      }
+    },
+    "train": {
+      "raw": 13740,
+      "counts": {
+        "domain_or_language": 9134,
+        "length": 2096,
+        "number": 114,
+        "duplicate_or_unchanged": 1858,
+        "qualification": 103,
+        "pending": 130,
+        "reference": 241,
+        "low_overlap": 44,
+        "contacts_or_code": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "jfleg": {
+    "source": "https://github.com/keisks/jfleg.git",
+    "commit": "ee06ff806a208aba815ac45313f4e750a48330a5",
+    "splits": {
+      "dev": {
+        "raw": 754,
+        "complete": 754,
+        "distinct_sources": 754,
+        "references_per_source": 4
+      },
+      "test": {
+        "raw": 747,
+        "complete": 747,
+        "distinct_sources": 747,
+        "references_per_source": 4
+      }
+    }
+  },
+  "asset": {
+    "source": "https://github.com/facebookresearch/asset.git",
+    "commit": "9d659040d0d8942dbc4cd65cf357563b43fd9ab4",
+    "splits": {
+      "valid": {
+        "raw": 2000,
+        "complete": 2000,
+        "distinct_sources": 2000,
+        "references_per_source": 10
+      },
+      "test": {
+        "raw": 359,
+        "complete": 359,
+        "distinct_sources": 359,
+        "references_per_source": 10
+      }
+    }
+  }
+}

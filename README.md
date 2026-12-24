@@ -1,8 +1,58 @@
 # RevisionLab
 
-RevisionLab studies how to improve English prose while preserving facts, citations, uncertainty and voice. The current experiments rank existing edits and suggest small substitutions for human review. The neural editor still needs a reviewed training set.
+RevisionLab studies English editing with FLAN-T5-small. The goal is to improve clarity while preserving facts, voice, references and uncertainty. Every proposed change needs review.
 
-[Open the training notebook in Google Colab](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/RevisionLab.ipynb) · [View CPU runs](https://github.com/abd476/Revisionlab/actions/workflows/train.yml) · [Research notes](docs/research.md)
+[Open the GPU pilot in Colab](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Pilot.ipynb) · [View pilot metrics](reports/pilot.json) · [Review the data protocol](docs/pilot.md) · [Run the CPU baseline](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/RevisionLab.ipynb)
+
+## GPU results
+
+**The pilot copied all four development drafts unchanged.** The loss decreased because the model assigned higher probability to the reference edits. Greedy decoding still produced the same text. This sample cannot establish a writing-quality improvement.
+
+| Experiment | Train | Development | Initial loss | Best loss | Selected epoch |
+|---|---:|---:|---:|---:|---:|
+| [IteraTeR adapter](reports/iterater_gpu.json) | 1,241 | 168 | 0.4788 | 0.3672 | 3 |
+| [AI draft pilot](reports/pilot.json) | 16 | 4 | 0.8915 | 0.8253 | 3 |
+
+Each row uses a different development set. Compare losses within a row. The first run learned from human revisions of human drafts. Of 168 greedy outputs, 119 stayed unchanged, 45 changes passed heuristic checks and four changed numbers or references. The second run continued the saved LoRA adapter on edits to AI drafts. Both used a Tesla T4 and seed 42. The pilot used batches of two, AdamW and a learning rate of 0.0001. Reloading the selected adapter reproduced its development loss. There is no independent pilot test score.
+
+## Review of 763 candidates
+
+| Source | Train | Development | Hold | Exclude |
+|---|---:|---:|---:|---:|
+| Beemo | 7 | 2 | 298 | 11 |
+| CoAuthor | 9 | 2 | 413 | 21 |
+| Total | 16 | 4 | 711 | 32 |
+
+Automated checks covered all 763 pairs. An AI reviewer compared both versions of each selected pair. Holds include unresolved source terms, fragmentary context and changes that need closer examination. Exclusions include reversed claims, omitted details and broken punctuation. The [decision code](src/review.py) binds the selection to a frozen source snapshot. No independent human sign-off or commercial clearance is implied.
+
+## Additional data
+
+- [HelpSteer3 Edit](reports/helpsteer.json) supplied 14,461 samples. After checks, 130 training and 13 validation candidates await review. They did not enter this pilot.
+- [JFLEG and ASSET](reports/evaluation_sources.json) supplied 1,501 grammar and 2,359 simplification inputs with multiple references. They remain separate for evaluation. Check for overlap with WikiLarge before reporting cross-corpus results.
+- [FAVA](https://huggingface.co/datasets/fava-uw/fava-data) provides 460 annotated passages for checking factual errors. Factual corrections can change the original claim.
+
+## Reproduce the GPU pilot
+
+Use the [IteraTeR notebook](notebooks/IteraTeR.ipynb) to produce the parent adapter or use the saved parent ZIP. Prepare the reviewed research input as described in [the pilot protocol](docs/pilot.md). In a fresh Colab GPU runtime, open the [pilot notebook](notebooks/Pilot.ipynb), run the cell and upload the trusted pilot-input.zip when prompted. Save the downloaded result before disconnecting. The notebook pins the training commit. Local data, review records and weights stay out of Git.
+
+For inference, extract the selected ZIP and pass the best directory to the loader below in a Python environment with PyTorch, Transformers and PEFT. The adapter requires its original base model.
+
+~~~python
+from peft import PeftModel
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+from src.finetune import MODEL, REVISION, PREFIX
+from src.revise import check
+
+tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+base = AutoModelForSeq2SeqLM.from_pretrained(MODEL, revision=REVISION, use_safetensors=True)
+model = PeftModel.from_pretrained(base, "best").eval()
+draft = "We received approximately 200 replies."
+inputs = tok(PREFIX + draft, return_tensors="pt")
+output = model.generate(**inputs, max_new_tokens=512, num_beams=1)[0]
+candidate = tok.decode(output, skip_special_tokens=True)
+print(check(draft, candidate) if output[-1] == tok.eos_token_id else (draft, "incomplete"))
+~~~
+
 
 ## Try the public experiment
 
@@ -38,7 +88,7 @@ The pipeline verifies public inputs, trains the phrase editor and style classifi
 
 [GitHub Actions](.github/workflows/train.yml) runs tests on pull requests and the full CPU pipeline on pushes to main. Choose **Run workflow** and select **revisions** for the shorter experiment. The workflow uploads aggregate metrics for 14 days.
 
-## Optional GPU training
+## Separate private training protocol
 
 Use the [notebook](notebooks/RevisionLab.ipynb) in a private Colab session only when the data owner permits processing there. Select a GPU under **Runtime → Change runtime type**, rerun **Setup** and follow the private training cells. For local training, use a CUDA environment with PyTorch installed.
 
@@ -59,3 +109,4 @@ FLAN-T5-small trains for three epochs with seed 42 and batches of two. Inputs in
 - **Phrase editor.** On 23,742 development sentences, [212 learned rules](reports/unfiltered.json) moved 3,549 sentences closer to a reference and 10,009 farther away. [Twelve reviewed rules](reports/metrics.json) moved 173 closer and 95 farther. Rule selection reused the development sample.
 - **Context editor.** A ridge regressor trained on 4,374 proposals. On the [separate WikiLarge evaluation](reports/context.json), it changed six of 359 sentences. Four tied and two moved farther from the reference. Reference overlap cannot establish factual fidelity.
 - **Style classifier.** AUROC fell from 0.941 on curated pairs to 0.750 on AITDNA. It flagged [62 of 95 human-only controls](reports/controls.json). Its score is unreliable for authorship judgments. No ZeroGPT evaluation was performed.
+

@@ -1,0 +1,49 @@
+{
+  "model": "google/flan-t5-small",
+  "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+  "seed": 42,
+  "lr": 0.0001,
+  "batch": 2,
+  "train": 16,
+  "dev": 4,
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "peft": "0.22.0",
+  "transformers": "5.24.1",
+  "pilot_sha256": "bc7c601e181ffbf448dd6433923f44e3eaa8327b0a1c4140bfd95e0af6e1411f",
+  "parent_sha256": "f8448433e7f062e3fc2ba7be07dd3be76f3ec09ae733578dcefda20ac767d556",
+  "parent_dev": 0.8914551912880629,
+  "parent_checks": [
+    "unchanged",
+    "unchanged",
+    "unchanged",
+    "unchanged"
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train": 0.9181100352999352,
+      "dev": 0.8658487003484219
+    },
+    {
+      "epoch": 2,
+      "train": 0.8912546391381655,
+      "dev": 0.8425657824217845
+    },
+    {
+      "epoch": 3,
+      "train": 0.9216026142838813,
+      "dev": 0.8252949352315861
+    }
+  ],
+  "best_epoch": 3,
+  "reload_dev": 0.8252949352315861,
+  "selected_checks": [
+    "unchanged",
+    "unchanged",
+    "unchanged",
+    "unchanged"
+  ],
+  "commit": "2f307af70a291a4cf0568277bfafb4f047f0be5e",
+  "best_sha256": "fb0aecc990965df5cfbe883c1ecb189ff6bb7a0d20ebe21cc3f18c9215c4c026"
+}
