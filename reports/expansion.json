@@ -1,0 +1,20 @@
+{
+  "quality-validation": {
+    "raw": 163,
+    "feedback": 2
+  },
+  "coedit-validation": {
+    "raw": 1712,
+    "paraphrase": 236
+  },
+  "quality-train": {
+    "raw": 3111,
+    "feedback": 10
+  },
+  "coedit-train": {
+    "raw": 69071,
+    "simplification": 3758,
+    "paraphrase": 5216,
+    "clarity": 73
+  }
+}
