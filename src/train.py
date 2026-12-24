@@ -42,7 +42,7 @@ def train():
                 closer=changes.count(1),farther=changes.count(-1),tied=changes.count(0))
 
 def audit():
-    pairs=[json.loads(line) for line in (raw/'train.jsonl').read_text().splitlines()]
+    pairs=[json.loads(line) for line in (raw/'train.jsonl').read_text(encoding='utf-8').splitlines()]
     docs=pq.read_table(raw/'document.parquet').to_pylist()
     def model():
         return make_pipeline(TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5),min_df=2),
