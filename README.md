@@ -2,6 +2,28 @@
 
 RevisionLab studies English editing with FLAN-T5-small. The goal is to improve clarity while preserving facts, voice, references and uncertainty. Every proposed change needs review.
 
+## Natural editing experiment
+
+[Open the T4 notebook](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Natural.ipynb) · [Run metrics](reports/natural.json) · [Training and inference](src/natural.py)
+
+Continuing the Rewrite adapter reduced validation loss from 0.850 to 0.705 on 72 held-out grammar examples. The third epoch was best and the reloaded checkpoint matched. The new checkpoint produced fewer risky rewrites and missed more opportunities to improve a sentence.
+
+| Greedy decoding on 56 short drafts | Helpful | Neutral change | Risky | Unchanged |
+|---|---:|---:|---:|---:|
+| Previous Rewrite adapter | 11 | 9 | 20 | 16 |
+| Natural adapter | 7 | 0 | 2 | 47 |
+
+These are unblinded assistant ratings. Helpful edits improved clarity or naturalness while preserving meaning. Risk includes awkward wording and possible meaning drift. The set includes 16 earlier drafts, 16 additions and 24 later probes. Several probes resemble synthetic training patterns. The loss comparison uses the same validation subset for both adapters.
+
+The experimental six-beam selector still dropped articles and changed referents. For a narrower option, `src.natural.edit` takes a CUDA PEFT model, tokenizer, `Meaning()` and a list of short sentences. It accepts a greedy or five-beam candidate only if the exact change matches a listed phrase edit. On these 56 drafts this policy accepted 11 new and 6 previous suggestions. The policy was developed on these examples, so test on new text before deployment. The name `safe` in the raw comparison refers to the experimental selector and carries no guarantee. Review every suggestion.
+
+### Data and reproduction
+
+- Automated review scored all 6,310 additional CoEdIT candidates in both directions. A 0.95 minimum entailment score plus format, overlap, stance and edit checks retained 2,353 grammar and 588 coherence examples. We added 180 synthetic pairs and 100 unchanged targets. Validation rows were excluded from training. The entailment model can miss factual changes.
+- From the repository root run `python -m src.prepare_natural PRIVATE_DIR` with the previous local files `additional-data.zip`, `benchmark-reviewed.json` and `RevisionLab-Rewrite.zip`. Upload the resulting archive into a fresh Colab T4 via Files. The notebook checks the bundle hash before importing code. Use only a trusted bundle. The public checkout omits data and weights.
+- The collection script scanned the first 100,000 [WikiSplit training rows](https://github.com/google-research-datasets/wiki-split/tree/80f5bddf42d1a68201b7b107ee4b8d86d82e9fde) and queued 7,964 for semantic review. It reserved 11,285 [EASSE](https://github.com/feralvam/easse/tree/6a4352ec299ed03fda8ee45445ca43d9c7673e89/easse/resources/data/test_sets) pairs from Google sentence compression, PWKP and WikiSplit for evaluation. None entered this run. Check upstream terms and preserve attribution. Run `python -m src.gather WIKI_DIR EASSE_TEST_SETS_DIR PRIVATE_DIR OUTPUT.zip` using those revisions and the two earlier archives `rewrite-input.zip` and `additional-data.zip` in PRIVATE_DIR.
+
+
 [Open the GPU pilot in Colab](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Pilot.ipynb) · [View pilot metrics](reports/pilot.json) · [Review the data protocol](docs/pilot.md) · [Run the CPU baseline](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/RevisionLab.ipynb)
 
 ## Rewrite experiment

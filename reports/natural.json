@@ -1,0 +1,101 @@
+{
+  "gpu": "Tesla T4",
+  "review": {
+    "meaning_uncertain": 2390,
+    "pass": 2941,
+    "format": 100,
+    "large_edit": 188,
+    "stance_risk": 656,
+    "causal_risk": 35
+  },
+  "train": {
+    "gec": 2353,
+    "coherence": 588,
+    "synthetic": 180,
+    "identity": 100
+  },
+  "dev": 72,
+  "epochs": [
+    [
+      0.6994582578596766,
+      0.7193675557561934
+    ],
+    [
+      0.6174675938145193,
+      0.7070581376118663
+    ],
+    [
+      0.5843146202592159,
+      0.7054455271428346
+    ]
+  ],
+  "parent_loss": 0.8495669537510484,
+  "selected_epoch": 3,
+  "reload_loss": 0.7054455271428346,
+  "original": {
+    "parent_raw": 13,
+    "new_raw": 2,
+    "parent_edit": 1,
+    "new_edit": 3
+  },
+  "extension": {
+    "parent_raw": 13,
+    "new_raw": 2,
+    "parent_edit": 1,
+    "new_edit": 2
+  },
+  "fresh": {
+    "parent_raw": 14,
+    "new_raw": 5,
+    "parent_edit": 4,
+    "new_edit": 6
+  },
+  "all": {
+    "parent_raw": 40,
+    "new_raw": 9,
+    "parent_edit": 6,
+    "new_edit": 11
+  },
+  "collection": {
+    "googlecomp.valid.": {
+      "raw": 1000,
+      "kept": 1000
+    },
+    "googlecomp.test.": {
+      "raw": 1000,
+      "kept": 999
+    },
+    "pwkp.valid.": {
+      "raw": 205,
+      "kept": 191
+    },
+    "pwkp.test.": {
+      "raw": 100,
+      "kept": 94
+    },
+    "wikisplit.valid.untok.": {
+      "raw": 5000,
+      "kept": 4506
+    },
+    "wikisplit.test.untok.": {
+      "raw": 5000,
+      "kept": 4495
+    },
+    "wiki_train": {
+      "scanned": 100000,
+      "kept": 7964
+    }
+  },
+  "adapter_sha256": "b156c2ad2f79f40cd4e4676fd4d9908845150b584df64d81fa97eb0d6ad65be1",
+  "parent_ratings": {
+    "kept": 16,
+    "helpful": 11,
+    "risk": 20,
+    "neutral": 9
+  },
+  "new_ratings": {
+    "kept": 47,
+    "helpful": 7,
+    "risk": 2
+  }
+}
