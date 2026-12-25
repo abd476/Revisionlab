@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevisionLab · Editor</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/editor.js"></script>
+<header><nav>
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#09675c"/><path d="M8 27h20M10 23l1-6L23 5l5 5-12 12z" fill="white" stroke="#09675c"/><path d="M8 27h20" stroke="white" stroke-width="2"/></svg>
+<strong>RevisionLab</strong><span id="health">Connecting…</span><button id="help">ⓘ &nbsp; How it works</button></nav></header>
+<main>
+<section><div><h1>Rewrite with <em>clarity.</em></h1>
+<p>Polish your English draft and compare the changes side by side.</p></div>
+<label>Model &nbsp;<select id="model" disabled></select></label></section>
+<div class="grid">
+<article>
+<div class="bar"><h2><span>01</span> Your draft</h2><button id="example">Try example</button><button id="clear" hidden>Clear</button></div>
+<textarea maxlength="2000" id="draft" aria-label="Your draft" placeholder="Type or paste your text here…" spellcheck="false"></textarea>
+<div class="bar bottom"><small id="count"></small><button class="primary" id="run" disabled title="Ctrl + Enter">Revise text &nbsp; →</button></div>
+</article>
+<article>
+<div class="bar"><h2><span>02</span> Suggested revision</h2><label id="toggle" hidden><input type="checkbox" checked id="highlight"> Highlight edits</label></div>
+<div id="empty">
+<svg width="166" height="124" viewBox="0 0 166 124" fill="none" stroke="#24796e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="81" cy="105" rx="57" ry="6" fill="#e6efe9" stroke="none"/>
+<rect x="40" y="24" width="67" height="80" rx="7" transform="rotate(-10 74 64)" fill="#c6e6dc"/>
+<g transform="rotate(6 83 60)"><rect x="52" y="15" width="66" height="87" rx="6" fill="white"/>
+<path d="M65 34h23M65 46h39M65 57h34M65 68h21M65 79h11" stroke="#98bbb4" stroke-width="3"/>
+</g><path d="M84 88l5-16 41-46q4-4 9 1t1 9L99 82z" fill="#ffdda0"/><path d="M89 72l10 10m24-48 10 10M84 88l3-8 5 5z" fill="#24796e"/>
+<path d="M27 17q0 10-9 10 9 0 9 10 0-10 9-10-9 0-9-10M136 73v10m-5-5h10" fill="#bfeade"/></svg>
+<div id="hint">Your revision will appear here</div></div>
+<div id="result" hidden tabindex="0"></div>
+<div class="bar bottom"><small role="status" id="status"></small><button id="copy" disabled>⧉ &nbsp;Copy text</button></div>
+</article></div>
+<footer>▣ &nbsp; Processed on this device &nbsp; · &nbsp; No draft history saved</footer>
+</main>
+<dialog id="info"><h2>How it works</h2><p>Enter up to 2,000 characters and 20 sentences. Select a model and press Ctrl + Enter. Switch models and run again to compare.</p><p>Balanced and Replay are local editing models. Replay has additional training on concise edits and grammar. The editor keeps the original when a change fails meaning checks. Lines with numbers or quotes may be skipped.</p><p>Highlighted sentences contain edits. Check facts and meaning before copying.</p><form method="dialog"><button class="primary">Got it</button></form></dialog>
+</html>

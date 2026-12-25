@@ -2,6 +2,37 @@
 
 RevisionLab studies English editing with FLAN-T5-small. The goal is to improve clarity while preserving facts, voice, references and uncertainty. Every proposed change needs review.
 
+## Run the local editor
+
+Use Python 3.13 inside a virtual environment. Put the trusted Replay-adapter.zip or Balanced-adapter.zip in a private folder. Weights and training examples stay out of Git. The installer checks adapter weights against the published fingerprints. The first start downloads the pinned base and meaning models unless already available.
+
+~~~sh
+python -m pip install -r requirements-app.txt
+python -m src.local_model /path/to/private/folder
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8765 --no-access-log
+~~~
+
+Open [RevisionLab](http://127.0.0.1:8765/) and choose **Try example** then **Revise text**. The UI prefers Replay. Switch to Balanced to compare. Highlighting marks changed sentences. The editor processes one request at a time on this device and stores no draft history. Keep the server on loopback.
+
+GET /health lists loaded models. POST /v1/revisions accepts JSON such as {"model":"Replay","text":"We conducted a review of the hiring process."} and returns the revision and sentence decisions. Explicitly select an installed model. The API defaults to Balanced. Limit input to 2,000 characters and 20 sentences. The editor may keep whole lines with numbers, quotes or qualifiers unchanged. Review suggestions before using them.
+
+## Replay experiment
+
+[Colab T4 notebook](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Replay.ipynb) · [Metrics and fingerprints](reports/replay.json)
+
+Automated checks scored 23,635 WikiSplit candidates for meaning in both directions and applied text rules. We selected 450, reserved 6,990 and excluded 16,195. Training continued from Balanced with those 450 examples, 1,800 earlier grammar pairs and 600 style and synthetic examples. The first of three epochs gave the lowest validation loss on 72 pairs.
+
+| Measure | Balanced | Replay |
+| --- | ---: | ---: |
+| Validation loss | 1.167 | 0.741 |
+| Raw changes across 128 drafts | 51 | 47 |
+| Changes after filters | 29 | 31 |
+| Filtered changes on 24 new drafts | 7 | 8 |
+
+The first 104 drafts informed earlier filtering decisions. Only 24 drafts were new for this comparison. Replay simplified “require” to “need” twice and “regarding” to “about” once, but missed one useful edit to “The valve is closing.” The small gain in filtered edits does not establish improved naturalness or guaranteed meaning preservation. Independent reader evaluation remains open.
+
+To rebuild the private bundle, run python -m src.replay with the directory containing WikiSplit-next.zip, Natural.zip, Balanced.zip and Balanced-comparison.json. Use the printed fingerprint in the notebook. Keep the returned archive private.
+
 ## Balanced editing experiment
 
 [Train on a Colab T4](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Balanced.ipynb) · [Metrics](reports/balanced.json) · [Integration and deployment plan](docs/integration.md)

@@ -1,0 +1,55 @@
+{
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "lr": 0.00016,
+  "peft": "0.22.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "review": {
+    "reserve": 6990,
+    "meaning_uncertain": 7724,
+    "format": 1976,
+    "content": 5660,
+    "train": 450,
+    "boundary": 832,
+    "entity": 3
+  },
+  "train": {
+    "gec": 1800,
+    "style": 467,
+    "synthetic": 133,
+    "wiki": 450
+  },
+  "dev": 72,
+  "epochs": [
+    [
+      0.5440022504791714,
+      0.7414286524195454
+    ],
+    [
+      0.5130491912050863,
+      0.7548827362683812
+    ],
+    [
+      0.5014461408804943,
+      0.7680419116798101
+    ]
+  ],
+  "parent_loss": 1.1669705408365816,
+  "selected_epoch": 1,
+  "reload_loss": 0.7414286524195454,
+  "adapter_sha256": "d1b866466a477189fee8277467cea231e395109a50f88bbf8cef3cc243bc6d52",
+  "input_sha256": "1f79159a25e089edfd60f2d2878f4d1b76fd32e2906d5ac65375916d4d71a829",
+  "all": {
+    "parent_raw": 51,
+    "new_raw": 47,
+    "parent_filtered": 29,
+    "new_filtered": 31
+  },
+  "fresh": {
+    "parent_raw": 11,
+    "new_raw": 13,
+    "parent_filtered": 7,
+    "new_filtered": 8
+  }
+}

@@ -102,12 +102,19 @@ def run(folder):
     (out/'review.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
     log=dict(gpu=torch.cuda.get_device_name(),seed=42,peft=peft.__version__,torch=torch.__version__,transformers=transformers.__version__,review=dict(Counter(r['decision'] for r in rows)),train=dict(Counter(r['source'] for r in train)),dev=len(dev),epochs=[])
     print(log,flush=True)
+    return fit(folder,out,train,dev,bench,log)
+
+
+def fit(folder,out,train,dev,bench,log,lr=.00035,meaning=None):
+    import torch
+    from transformers import AutoModelForSeq2SeqLM,AutoTokenizer
+    from peft import PeftModel
     tok=AutoTokenizer.from_pretrained(MODEL,revision=REVISION)
     def load(path,fit=False):
         base=AutoModelForSeq2SeqLM.from_pretrained(MODEL,revision=REVISION,use_safetensors=True).cuda()
         return PeftModel.from_pretrained(base,path,is_trainable=fit)
     m=load(folder/'adapter',True)
-    opt=torch.optim.AdamW([p for p in m.parameters() if p.requires_grad],lr=.00035)
+    opt=torch.optim.AdamW([p for p in m.parameters() if p.requires_grad],lr=lr)
     def epoch(data,fit=False):
         m.train(fit)
         total=count=0
@@ -138,7 +145,13 @@ def run(folder):
     log['parent_loss']=epoch(dev)
     def predict(tag):
         raw=greedy()
-        return {tag+'_raw':raw,tag+'_edit':[choose(a,b) for a,b in zip(bench,raw)]}
+        result={tag+'_raw':raw,tag+'_edit':[choose(a,b) for a,b in zip(bench,raw)]}
+        if meaning is not None:
+            from src.suggestions import filter_edit
+            scores=meaning.scores(list(zip(bench,raw)))
+            result[tag+'_nli']=scores
+            result[tag+'_filtered']=[filter_edit(a,b,s) for a,b,s in zip(bench,raw,scores)]
+        return result
     results=dict(draft=bench,**predict('parent'))
     best=float('inf')
     for e in range(1,4):

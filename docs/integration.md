@@ -1,6 +1,6 @@
 # Connecting RevisionLab to an editor
 
-This is a proposed integration contract. The current repository contains research code. No production service or external LLM is enabled.
+The README documents the working local editor and API. The following proposal covers future deployment. No production service or external LLM is enabled.
 
 ## Choose the model path first
 
