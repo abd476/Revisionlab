@@ -6,7 +6,7 @@ import re
 from src.expand import words, guard
 
 
-def collect(wiki,easse,inputs,output):
+def collect(wiki,easse,inputs,output,limit=100000):
     seen=set()
     def key(text):
         return ' '.join(words(text))
@@ -35,7 +35,7 @@ def collect(wiki,easse,inputs,output):
         rows=[]
         with ZipFile(wiki/'train.tsv.zip') as z:
             for i,line in enumerate(z.open('train.tsv'),1):
-                if i>100000:
+                if i>limit:
                     break
                 x,_,y=line.decode().strip().partition('\t')
                 if y.count('<::::>')!=1 or not 80<=len(x)<=240 or not x[0].isupper():
@@ -50,7 +50,7 @@ def collect(wiki,easse,inputs,output):
                     continue
                 seen.update([k,l])
                 rows.append(dict(line=i,draft=x,revision=y,role='pending_semantic_review'))
-        stats['wiki_train']=dict(scanned=min(i,100000),kept=len(rows))
+        stats['wiki_train']=dict(scanned=min(i,limit),kept=len(rows))
         out.writestr('wiki-train.jsonl',''.join(json.dumps(r)+'\n' for r in rows))
         out.write(wiki/'README.md','WikiSplit-README.md')
         out.writestr('sources.txt','https://github.com/google-research-datasets/wiki-split/tree/80f5bddf42d1a68201b7b107ee4b8d86d82e9fde (CC BY-SA 4.0, Wikipedia contributors, split markers and punctuation normalized)\nhttps://github.com/feralvam/easse/tree/6a4352ec299ed03fda8ee45445ca43d9c7673e89/easse/resources/data/test_sets (evaluation only, check each upstream license before reuse)')
@@ -60,4 +60,4 @@ def collect(wiki,easse,inputs,output):
 
 if __name__=='__main__':
     import sys
-    collect(*map(Path,sys.argv[1:]))
+    collect(*map(Path,sys.argv[1:5]),limit=int(sys.argv[5]) if len(sys.argv)>5 else 100000)

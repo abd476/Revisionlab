@@ -1,0 +1,102 @@
+{
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "peft": "0.22.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "review": {
+    "content": 2129,
+    "meaning_uncertain": 2882,
+    "reserve": 1379,
+    "boundary": 197,
+    "format": 675,
+    "train": 700,
+    "entity": 2
+  },
+  "train": {
+    "synthetic": 180,
+    "style": 697,
+    "wiki": 700
+  },
+  "dev": 72,
+  "epochs": [
+    [
+      0.24980157304842734,
+      1.1669705408365816
+    ],
+    [
+      0.17961640916669358,
+      1.272530309851007
+    ],
+    [
+      0.16186492439787087,
+      1.2613741476988651
+    ]
+  ],
+  "parent_loss": 0.7054455271428346,
+  "selected_epoch": 1,
+  "reload_loss": 1.1669705408365816,
+  "adapter_sha256": "686c09980a6bebcc7b416c96b892ae4939c966c5d78177cfe58faeeb3b6a236b",
+  "input_sha256": "464f4c0b2aab1f6cd6e8dc5e511b171647f2da785997414ac250e9671b31b16e",
+  "next_candidates": 23635,
+  "parent_previous56": {
+    "kept": 47,
+    "helpful": 7,
+    "risk": 2,
+    "phrase_only": 4,
+    "filtered": 5
+  },
+  "parent_new24": {
+    "kept": 20,
+    "helpful": 3,
+    "risk": 1,
+    "phrase_only": 2,
+    "filtered": 2
+  },
+  "parent_extra24": {
+    "kept": 19,
+    "helpful": 3,
+    "risk": 2,
+    "phrase_only": 1,
+    "filtered": 2
+  },
+  "parent_all": {
+    "kept": 86,
+    "helpful": 13,
+    "risk": 5,
+    "phrase_only": 7,
+    "filtered": 9
+  },
+  "new_previous56": {
+    "kept": 37,
+    "helpful": 15,
+    "neutral": 2,
+    "risk": 2,
+    "phrase_only": 7,
+    "filtered": 12
+  },
+  "new_new24": {
+    "risk": 2,
+    "helpful": 9,
+    "kept": 12,
+    "neutral": 1,
+    "phrase_only": 3,
+    "filtered": 6
+  },
+  "new_extra24": {
+    "kept": 15,
+    "helpful": 4,
+    "risk": 4,
+    "neutral": 1,
+    "phrase_only": 2,
+    "filtered": 4
+  },
+  "new_all": {
+    "kept": 64,
+    "helpful": 28,
+    "neutral": 4,
+    "risk": 8,
+    "phrase_only": 12,
+    "filtered": 22
+  }
+}
