@@ -132,10 +132,9 @@ def run(bundle):
                 audit.append(dict(**r,forward=p,reverse=q,decision=decision))
     assert len(audit)==854 and len(dev)==4 and len(extra)>=12
     (out/'decisions.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in audit))
-    (out/'train_ids.json').write_text(json.dumps([r['id'] for r in training]))
     evaluation=dev+extra
-    train_text={tuple(words(x[k])) for x in training for k in ('draft','revision')}
-    training=[x for x in training if all(tuple(words(x[k])) not in {tuple(words(e[t])) for e in evaluation for t in ('draft','revision')} for k in ('draft','revision'))]
+    held={tuple(words(e[t])) for e in evaluation for t in ('draft','revision')}
+    training=[x for x in training if all(tuple(words(x[k])) not in held for k in ('draft','revision'))]
     (out/'train_ids.json').write_text(json.dumps([r['id'] for r in training]))
     log=dict(parent=PARENT,snapshot=SNAPSHOT,review=dict(Counter(x['decision'] for x in audit)),
              sources=dict(Counter(r['source'] for r in training)),train=len(training),dev=len(evaluation),

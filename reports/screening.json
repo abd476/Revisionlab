@@ -1,0 +1,24 @@
+{
+  "Beemo": {
+    "terms_hold": 86,
+    "name": 88,
+    "scope": 103,
+    "pending_semantic_review": 16,
+    "copy_or_punctuation": 5
+  },
+  "CoAuthor": {
+    "pending_semantic_review": 148,
+    "name": 33,
+    "group_hold": 24,
+    "context_hold": 180,
+    "scope": 28
+  },
+  "HelpSteer3": {
+    "name": 41,
+    "validation_hold": 3,
+    "scope": 35,
+    "pending_semantic_review": 61,
+    "copy_or_punctuation": 2,
+    "punctuation": 1
+  }
+}

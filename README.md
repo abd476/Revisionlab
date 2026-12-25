@@ -4,7 +4,23 @@ RevisionLab studies English editing with FLAN-T5-small. The goal is to improve c
 
 [Open the GPU pilot in Colab](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Pilot.ipynb) Â· [View pilot metrics](reports/pilot.json) Â· [Review the data protocol](docs/pilot.md) Â· [Run the CPU baseline](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/RevisionLab.ipynb)
 
-## GPU results
+## Rewrite experiment
+
+[Open the rewrite notebook in Colab](https://colab.research.google.com/github/abd476/Revisionlab/blob/main/notebooks/Rewrite.ipynb) · [Screening counts](reports/screening.json) · [Collection counts](reports/expansion.json)
+
+The pilot copied all four drafts. This experiment compares the original prompt, a paraphrase prompt, continued LoRA training with triple weight on changed target tokens, and five-beam generation with meaning checks. The decoder keeps the original when no suggestion passes. A changed sentence can still be worse. Inspect examples for factual drift, grammar and usefulness before adopting a checkpoint.
+
+Automated screening covered 711 previously held pairs and 143 HelpSteer3 candidates. Of these, 164 and 61 respectively still need semantic checks. The other 629 were flagged or held out. The report gives one primary reason per pair. These checks can miss names and changes of meaning.
+
+We also screened [CoEdIT](https://huggingface.co/datasets/grammarly/coedit) and [HelpSteer3 Edit-Quality](https://huggingface.co/datasets/nvidia/HelpSteer3). The resulting pools contain 9,047 and 10 training candidates plus 236 and 2 validation candidates respectively. Use for research only and review upstream terms. Edit-Quality is reserved for later review.
+
+### Run on a fresh T4
+
+1. Use the local pilot data directory and previous pilot output. Run `python -m src.expand RevisionLab-Pilot.zip rewrite-input.zip` from the repository root or use the matching prepared bundle. The notebook verifies the exact data and adapter hashes. The public checkout alone lacks these files.
+2. Run the linked notebook and select `rewrite-input.zip`. The notebook scores pairs in both directions with MiniLM, requires at least 0.85 for training, and excludes held groups and evaluation text. It samples 5,273 CoEdIT training candidates before semantic filtering.
+3. Keep the downloaded archive private. Compare `examples.json` with `metrics.json` after checkpoint reload. Change counts separate the four pilot examples from the selected CoEdIT development examples. These are development measurements, not an independent test.
+
+## Previous GPU results
 
 **The pilot copied all four development drafts unchanged.** The loss decreased because the model assigned higher probability to the reference edits. Greedy decoding still produced the same text. This sample cannot establish a writing-quality improvement.
 
